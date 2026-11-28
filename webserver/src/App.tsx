@@ -244,7 +244,7 @@ function App() {
             latestPitchRef.current = averageY
           }
 
-          const midX = (leftFinger.x + rightFinger.x) / 2
+          const midX = (leftFinger.x + rightFinger.x) / 2 
           const midY = (leftFinger.y + rightFinger.y) / 2
 
           const dx = rightFinger.x - leftFinger.x

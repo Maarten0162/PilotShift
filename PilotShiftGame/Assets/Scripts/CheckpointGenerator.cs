@@ -72,10 +72,6 @@ public class CheckpointGenerator : MonoBehaviour
 
             list[index].Reached = true;
             list[index].setState(Checkpoint.CheckpointState.Reached);
-            if(index != checkpointAmount - 2)
-            {
-                list[index + 1].setState(Checkpoint.CheckpointState.Next);  
-            }
             nextCheckpointIndex++;
             Debug.Log("Correct checkpoint!");
         }

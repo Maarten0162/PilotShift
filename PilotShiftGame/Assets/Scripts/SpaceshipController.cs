@@ -12,6 +12,7 @@ public class SpaceshipController : MonoBehaviour
     [SerializeField] private float turnResponsiveness = 20f; //how fast the ship reaches the target turn rate, higher is snappier
     [SerializeField] private float maxSpeed = 20f;
     [SerializeField] private bool useMotion = false;
+    [SerializeField] private float startDistance = 20f;
 
     //websocket
     [SerializeField] private YokeReceiver receiver;
@@ -34,8 +35,9 @@ public class SpaceshipController : MonoBehaviour
     {
         controls = new PlayerControls();
         rb = this.GetComponent<Rigidbody>();
-        rb.interpolation = RigidbodyInterpolation.Interpolate; //smooths movement between physics steps so the ship and camera dont stutter
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
+
     void OnEnable()
     {
         controls.Player.Enable();
@@ -53,8 +55,13 @@ public class SpaceshipController : MonoBehaviour
 
     void Start()
     {
-        this.gameObject.transform.position = gameManager.checkpointGenerator.StartPos;
-        this.gameObject.transform.rotation = gameManager.checkpointGenerator.StartRot;
+        Transform firstCheckpoint = gameManager.checkpointGenerator.Checkpoints[0].transform.root;
+        Quaternion startRot = firstCheckpoint.rotation;
+        Vector3 startPos = firstCheckpoint.position - firstCheckpoint.forward * startDistance;
+
+        transform.SetPositionAndRotation(startPos, startRot);
+        rb.position = startPos;
+        rb.rotation = startRot;
     }
 
     void Update()
