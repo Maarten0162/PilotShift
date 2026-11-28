@@ -10,7 +10,7 @@ public class SpaceshipController : MonoBehaviour
     [SerializeField] private float pitchRate = 90f; //degrees per second at full yoke tilt
     [SerializeField] private float maxBankAngle = 40f; //how far the ship leans into a turn
     [SerializeField] private float maxPitchAngle = 80f; //stops the ship from flipping over the top
-    [SerializeField] private float bankResponsiveness = 10f; //how fast the ship leans, higher is snappier but shows more hand jitter
+    [SerializeField] private float inputSmoothTime = 0.12f; //how long the ship takes to follow the yoke, higher is smoother but feels less direct
     [SerializeField] private float deadzone = 0.1f; //ignores small hand movements around the center
     [SerializeField] private float maxSpeed = 20f;
     [SerializeField] private bool useMotion = false;
@@ -33,7 +33,11 @@ public class SpaceshipController : MonoBehaviour
 
     private float yawAngle = 0f;
     private float pitchAngle = 0f;
-    private float bankAngle = 0f;
+
+    private float smoothSteer = 0f;
+    private float smoothPitch = 0f;
+    private float steerVelocity = 0f;
+    private float pitchVelocity = 0f;
 
 
     void Awake()
@@ -119,11 +123,15 @@ public class SpaceshipController : MonoBehaviour
             Vector3 clampedValue = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
             rb.linearVelocity = clampedValue;
 
-            //the yoke steers like a car: rotating it turns the ship and leans it into the turn, centering it levels the ship again
+            //smooth the yoke input so hand tracking jitter doesnt shake the ship
             float steerInput = Mathf.Clamp(rollInput + yawInput, -1f, 1f);
-            yawAngle += steerInput * turnRate * Time.fixedDeltaTime;
-            pitchAngle = Mathf.Clamp(pitchAngle + pitchInput * pitchRate * Time.fixedDeltaTime, -maxPitchAngle, maxPitchAngle);
-            bankAngle = Mathf.Lerp(bankAngle, -steerInput * maxBankAngle, bankResponsiveness * Time.fixedDeltaTime);
+            smoothSteer = Mathf.SmoothDamp(smoothSteer, steerInput, ref steerVelocity, inputSmoothTime);
+            smoothPitch = Mathf.SmoothDamp(smoothPitch, pitchInput, ref pitchVelocity, inputSmoothTime);
+
+            //the yoke steers like a car: rotating it turns the ship and leans it into the turn, centering it levels the ship again
+            yawAngle += smoothSteer * turnRate * Time.fixedDeltaTime;
+            pitchAngle = Mathf.Clamp(pitchAngle + smoothPitch * pitchRate * Time.fixedDeltaTime, -maxPitchAngle, maxPitchAngle);
+            float bankAngle = -smoothSteer * maxBankAngle;
 
             rb.angularVelocity = Vector3.zero; //rotation is fully controlled by the yoke, so collisions cant spin the ship
             rb.MoveRotation(Quaternion.Euler(pitchAngle, yawAngle, bankAngle)); //rotates around the ship's own center
