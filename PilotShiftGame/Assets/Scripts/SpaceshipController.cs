@@ -6,10 +6,12 @@ public class SpaceshipController : MonoBehaviour
     private PlayerControls controls;
     private Rigidbody rb;
     [SerializeField] private float thrustForce = 10f;
-    [SerializeField] private float pitchSpeed = 2.5f; //turn rates in radians per second
-    [SerializeField] private float yawSpeed = 1.5f;
-    [SerializeField] private float rollSpeed = 3.5f;
-    [SerializeField] private float turnResponsiveness = 20f; //how fast the ship reaches the target turn rate, higher is snappier
+    [SerializeField] private float turnRate = 90f; //degrees per second at full yoke rotation
+    [SerializeField] private float pitchRate = 90f; //degrees per second at full yoke tilt
+    [SerializeField] private float maxBankAngle = 40f; //how far the ship leans into a turn
+    [SerializeField] private float maxPitchAngle = 80f; //stops the ship from flipping over the top
+    [SerializeField] private float bankResponsiveness = 10f; //how fast the ship leans, higher is snappier but shows more hand jitter
+    [SerializeField] private float deadzone = 0.1f; //ignores small hand movements around the center
     [SerializeField] private float maxSpeed = 20f;
     [SerializeField] private bool useMotion = false;
     [SerializeField] private float startDistance = 20f;
@@ -23,12 +25,15 @@ public class SpaceshipController : MonoBehaviour
     //game
 
     private Vector3 moveDirection = new(0,0,0);
-    private Vector3 rotationDirection = new(0,0,0);
     private float moveInput = 0f;
 
     private float pitchInput = 0f;
     private float yawInput = 0f;
     private float rollInput = 0f;
+
+    private float yawAngle = 0f;
+    private float pitchAngle = 0f;
+    private float bankAngle = 0f;
 
 
     void Awake()
@@ -62,6 +67,9 @@ public class SpaceshipController : MonoBehaviour
         transform.SetPositionAndRotation(startPos, startRot);
         rb.position = startPos;
         rb.rotation = startRot;
+
+        yawAngle = startRot.eulerAngles.y;
+        pitchAngle = Mathf.DeltaAngle(0f, startRot.eulerAngles.x); //eulerAngles go from 0 to 360, this turns it into -180 to 180
     }
 
     void Update()
@@ -71,8 +79,8 @@ public class SpaceshipController : MonoBehaviour
             if (useMotion)
             {
                 moveInput = 25f;
-                rollInput = receiver.RollValue;
-                pitchInput = receiver.PitchValue;
+                rollInput = applyDeadzone(receiver.RollValue);
+                pitchInput = applyDeadzone(receiver.PitchValue);
 
             }
             else
@@ -87,7 +95,6 @@ public class SpaceshipController : MonoBehaviour
 
 
             moveDirection = transform.forward * moveInput;      
-            rotationDirection = new(pitchInput, yawInput, -rollInput);
         }else if (gameManager.CurrentState == GameManager.GameState.Finished){
             arrow.SetActive(false);
         }
@@ -99,7 +106,6 @@ public class SpaceshipController : MonoBehaviour
             rollInput = 0f;
 
             moveDirection = Vector3.zero;
-            rotationDirection = Vector3.zero;
         }
         pointArrow();
         
@@ -113,9 +119,21 @@ public class SpaceshipController : MonoBehaviour
             Vector3 clampedValue = Vector3.ClampMagnitude(rb.linearVelocity, maxSpeed);
             rb.linearVelocity = clampedValue;
 
-            Vector3 targetAngularVelocity = rb.rotation * Vector3.Scale(rotationDirection, new Vector3(pitchSpeed, yawSpeed, rollSpeed)); //rb.rotation turns the local turn rates into world space
-            rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, targetAngularVelocity, turnResponsiveness * Time.fixedDeltaTime);
+            //the yoke steers like a car: rotating it turns the ship and leans it into the turn, centering it levels the ship again
+            float steerInput = Mathf.Clamp(rollInput + yawInput, -1f, 1f);
+            yawAngle += steerInput * turnRate * Time.fixedDeltaTime;
+            pitchAngle = Mathf.Clamp(pitchAngle + pitchInput * pitchRate * Time.fixedDeltaTime, -maxPitchAngle, maxPitchAngle);
+            bankAngle = Mathf.Lerp(bankAngle, -steerInput * maxBankAngle, bankResponsiveness * Time.fixedDeltaTime);
+
+            rb.angularVelocity = Vector3.zero; //rotation is fully controlled by the yoke, so collisions cant spin the ship
+            rb.MoveRotation(Quaternion.Euler(pitchAngle, yawAngle, bankAngle)); //rotates around the ship's own center
         }
+    }
+
+    private float applyDeadzone(float value)
+    {
+        if (Mathf.Abs(value) < deadzone) return 0f;
+        return Mathf.Sign(value) * (Mathf.Abs(value) - deadzone) / (1f - deadzone); //rescale so full input still reaches 1
     }
 
     private void pointArrow()
