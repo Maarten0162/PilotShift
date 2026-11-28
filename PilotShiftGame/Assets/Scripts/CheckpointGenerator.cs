@@ -48,10 +48,10 @@ public class CheckpointGenerator : MonoBehaviour
             
 
             if(i == 0) checkpoint.setState(Checkpoint.CheckpointState.Next);
-            if(i == checkpointAmount-1) checkpoint.setState(Checkpoint.CheckpointState.Finish);
-            else checkpoint.setState(Checkpoint.CheckpointState.Normal);            
+            else checkpoint.setState(Checkpoint.CheckpointState.Normal);
             list.Add(checkpoint);  
         }
+        list[nextCheckpointIndex].setState(Checkpoint.CheckpointState.Next);
     }
 
     public void ReachCheckpoint(int index)
@@ -73,6 +73,10 @@ public class CheckpointGenerator : MonoBehaviour
             list[index].Reached = true;
             list[index].setState(Checkpoint.CheckpointState.Reached);
             nextCheckpointIndex++;
+            if(nextCheckpointIndex != checkpointAmount)
+            {
+                list[nextCheckpointIndex].setState(Checkpoint.CheckpointState.Next);   
+            }
             Debug.Log("Correct checkpoint!");
         }
         else
