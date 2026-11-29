@@ -85,10 +85,9 @@ MonoBehaviour:
   maxSpeed: 20
   useMotion: 0
   startDistance: 20
-  receiver: {fileID: 0}
   gameManager: {fileID: 0}
   arrow: {fileID: 0}
-  model: {fileID: 0}
+  model: {fileID: 3165726891501534549}
 --- !u!1 &2058130198496991860
 GameObject:
   m_ObjectHideFlags: 0
