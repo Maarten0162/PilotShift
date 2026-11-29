@@ -82,6 +82,7 @@ MonoBehaviour:
   receiver: {fileID: 0}
   gameManager: {fileID: 0}
   arrow: {fileID: 0}
+  model: {fileID: 3507458877035669463}
 --- !u!1 &955301635959122465
 GameObject:
   m_ObjectHideFlags: 0
