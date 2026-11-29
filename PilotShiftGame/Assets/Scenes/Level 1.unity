@@ -1727,7 +1727,7 @@ PrefabInstance:
       objectReference: {fileID: 1182660552}
     - target: {fileID: 3488321164262348029, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: maxSpeed
-      value: 5
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3488321164262348029, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: receiver
@@ -1743,7 +1743,7 @@ PrefabInstance:
       objectReference: {fileID: 609733277}
     - target: {fileID: 3488321164262348029, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: thrustForce
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7640789517759573248, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: m_LocalPosition.x
