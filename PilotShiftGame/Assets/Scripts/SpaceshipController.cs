@@ -17,7 +17,7 @@ public class SpaceshipController : MonoBehaviour
     [SerializeField] private float startDistance = 20f;
 
     //websocket
-    [SerializeField] private YokeReceiver receiver;
+    private YokeReceiver receiver;
     [SerializeField] private GameManager gameManager;    
     [SerializeField] private GameObject arrow;    
     [SerializeField] private Transform model; //the visible ship, only this leans into turns so the camera stays level
@@ -46,6 +46,7 @@ public class SpaceshipController : MonoBehaviour
 
     void Awake()
     {
+        receiver = YokeReceiver.Instance;
         controls = new PlayerControls();
         rb = this.GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;

@@ -2,12 +2,26 @@ using UnityEngine;
 using WebSocketSharp;
 using WebSocketSharp.Server;
 using System;
+using System.Data;
 
 public class YokeReceiver : MonoBehaviour
 {
+    public static YokeReceiver Instance { get; private set; }
     private WebSocketServer server;
     public float RollValue = 0f;
     public float PitchValue = 0f;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
     void Start()
     {
