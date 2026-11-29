@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -18,10 +20,12 @@ public class GameManager : MonoBehaviour
     private TimeSpan TotalTime;
     public CheckpointGenerator checkpointGenerator;
     public GameState CurrentState {get; private set;} = GameState.Waiting;
-    [SerializeField] private RaceUI ui;
+    [SerializeField] private RaceUI RaceUI;
+    [SerializeField] private PauseUI PauseUI;
 
     void Awake()
     {
+        PauseUI.gameObject.SetActive(false);
     }
 
     void Start()
@@ -55,28 +59,39 @@ public class GameManager : MonoBehaviour
     
     private IEnumerator StartRace()
     {
-        yield return StartCoroutine(ui.StartCountdown());
+        yield return StartCoroutine(RaceUI.StartCountdown());
         CurrentState = GameState.Active;
         raceStartTime = Time.timeAsDouble;
         yield return new WaitForSeconds(1f);
-        ui.CountdownHud.enabled = false;
+        RaceUI.CountdownHud.enabled = false;
     }
 
-    private void ResumeRace()
+    
+
+    public void restartRace()
     {
-        if (CurrentState == GameState.Paused)
-        {
-            CurrentState = GameState.Active;
-            Time.timeScale = 1f;
-        }
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    private void PauseRace()
+    public void PauseRace()
     {
         if (CurrentState == GameState.Active)
         { 
             CurrentState = GameState.Paused;
             Time.timeScale = 0f;
+            PauseUI.gameObject.SetActive(true);
+        }
+    }
+
+    public void ResumeRace()
+    {
+        if (CurrentState == GameState.Paused)
+        {
+            CurrentState = GameState.Active;
+            Time.timeScale = 1f;
+            PauseUI.gameObject.SetActive(false);
         }
     }
 
@@ -86,7 +101,7 @@ public class GameManager : MonoBehaviour
         {
             raceFinishTime = Time.timeAsDouble;
             CurrentState = GameState.Finished;
-            StartCoroutine(ui.FinishHUDTrigger());
+            StartCoroutine(RaceUI.FinishHUDTrigger());
         
             TotalTime = TimeSpan.FromSeconds(raceFinishTime - raceStartTime);
             Debug.Log("Finished race in: " + TotalTime);
