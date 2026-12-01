@@ -102,7 +102,7 @@ public class SpaceshipController : MonoBehaviour
                 rollInput = controls.Player.Roll.ReadValue<float>();
 
             }
-            yawInput = controls.Player.Yaw.ReadValue<float>();
+            // yawInput = controls.Player.Yaw.ReadValue<float>();
 
 
             moveDirection = transform.forward * moveInput;      

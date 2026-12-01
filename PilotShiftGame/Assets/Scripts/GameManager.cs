@@ -116,7 +116,7 @@ public class GameManager : MonoBehaviour
         
             TotalTime = TimeSpan.FromSeconds(raceFinishTime - raceStartTime);
             Debug.Log("Finished race in: " + TotalTime);
-            levelMan.LoadLevel("Level " + (LevelIndex+1));
+            StartNextRace();
         } else Debug.LogError("Cannot finish while no race is started");
 
 
@@ -126,10 +126,10 @@ public class GameManager : MonoBehaviour
     {
         if(LevelIndex > -1)
         {
-            if(LevelIndex == 4) levelMan.LoadFinishScreen();
+            if(LevelIndex == 5) levelMan.LoadFinishScreen();
             else
             {
-                levelMan.LoadLevel("Level " + LevelIndex+1);
+                levelMan.LoadLevel("Level " + (LevelIndex +1));
             }
         }
 
