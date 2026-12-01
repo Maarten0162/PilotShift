@@ -9,24 +9,19 @@ public class YokeSocket : WebSocketBehavior
 {
     public YokeReceiver receiver;
 
-    public enum ConnectionStatus
-    {
-        Connected,
-        Disconnected
-    }
 
-    public ConnectionStatus status {get; private set; } = ConnectionStatus.Disconnected;
 
     protected override void OnOpen()
     {
         base.OnOpen();
-        status = ConnectionStatus.Connected;
+        receiver.status = YokeReceiver.ConnectionStatus.Connected;
     }
 
     protected override void OnClose(CloseEventArgs e)
     {
         base.OnClose(e);
-        status = ConnectionStatus.Disconnected;
+        receiver.status = YokeReceiver.ConnectionStatus.Disconnected;
+
     }
     protected override void OnMessage(MessageEventArgs e)
     {

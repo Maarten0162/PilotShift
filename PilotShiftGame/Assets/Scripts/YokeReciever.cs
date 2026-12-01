@@ -11,6 +11,13 @@ public class YokeReceiver : MonoBehaviour
     public float RollValue = 0f;
     public float PitchValue = 0f;
 
+    public enum ConnectionStatus
+    {
+        Connected,
+        Disconnected
+    }
+
+    public ConnectionStatus status = ConnectionStatus.Disconnected;
     private void Awake()
     {
         if (Instance != null && Instance != this)
