@@ -1,3 +1,17 @@
+# Yoke's on You: hand-tracking yoke
+
+Hand-tracking yoke for Yoke's on You. It tracks your hands with MediaPipe and streams roll/pitch to the game over `ws://localhost:8080/yoke`.
+
+Run it as an Electron desktop app so tracking keeps running at full speed while the game window has focus (browsers pause hidden or covered tabs):
+
+| Command | What it does |
+| --- | --- |
+| `npm run electron:dev` | Vite dev server with hot reload, opened in Electron |
+| `npm run electron:start` | Builds the app and runs it in Electron |
+| `npm run electron:dist` | Builds a portable Windows exe in `release/` |
+
+`npm run dev` still works for running it in a normal browser.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

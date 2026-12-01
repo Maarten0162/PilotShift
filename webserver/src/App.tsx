@@ -30,8 +30,8 @@ function Icon({ children }: { children: ReactNode }) {
 
 const GUIDE_STEPS = [
   {
-    title: 'Hold your hands up',
-    text: 'Grab your imaginary yoke with both hands clearly in view of the camera. Make sure to be close to be the camera, and it is well lit to garantee acuracy',
+    title: 'Find an object (e.g a plate or a book)',
+    text: "Grab an your imaginary yoke, get close to the camera and make sure you're well lit.",
     icon: (
       <Icon>
         <path d="M3 9h4l2 3h6l2-3h4" />
@@ -41,8 +41,8 @@ const GUIDE_STEPS = [
     )
   },
   {
-    title: 'Calibrate',
-    text: 'Hold a neutral position, press Calibrate and keep still during the countdown.',
+    title: 'Find your center',
+    text: 'Hold still in a comfortable middle spot and hit Calibrate.',
     icon: (
       <Icon>
         <circle cx="12" cy="12" r="8" />
@@ -52,8 +52,8 @@ const GUIDE_STEPS = [
     )
   },
   {
-    title: 'Connect to game',
-    text: 'Launch the game, then press Connect to game to connect the yoke to your ship.',
+    title: 'Take off',
+    text: 'Start the game, hit Connect to game and get ready for take off.',
     icon: (
       <Icon>
         <path d="M9 7V3M15 7V3" />
@@ -568,7 +568,7 @@ function App() {
   return (
     <div className="dashboard">
       <header className="topbar">
-        <h1 className="brand">PilotShift</h1>
+        <h1 className="brand">Yoke's on You</h1>
 
         <div className="status-group">
           <span className={`status-pill ${handsDetected ? 'ok' : 'warn'}`}>
@@ -591,7 +591,7 @@ function App() {
       </header>
 
       <section className="guide">
-        <h2 className="section-title">Guide</h2>
+        <h2 className="section-title">How to fly</h2>
         <div className="guide-steps">
           {GUIDE_STEPS.map((step, index) => (
             <Fragment key={step.title}>
