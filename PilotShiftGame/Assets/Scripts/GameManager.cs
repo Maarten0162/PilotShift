@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
     {
         if(LevelIndex > -1)
         {
-            if(LevelIndex == 4) ;//temp
+            if(LevelIndex == 4) levelMan.LoadFinishScreen();
             else
             {
                 levelMan.LoadLevel("Level " + LevelIndex+1);

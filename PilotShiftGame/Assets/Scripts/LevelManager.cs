@@ -11,13 +11,19 @@ public class LevelManager : MonoBehaviour
 
     public void LoadMainMenu()
     {
-        LoadLevel("MainMenu");
+        LoadLevel("Main Menu");
+    }
+
+    public void LoadFinishScreen()
+    {
+        LoadLevel("Finish Screen");
     }
 
     public void LoadLevel1()
     {
         LoadLevel("Level 1");
     }
+    
 
     public void QuitGame()
     {

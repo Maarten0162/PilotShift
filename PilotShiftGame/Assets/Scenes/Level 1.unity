@@ -1018,7 +1018,7 @@ MonoBehaviour:
   checkpointGenerator: {fileID: 1501413589}
   RaceUI: {fileID: 1409590736}
   PauseUI: {fileID: 146258414}
-  LevelIndex: -1
+  LevelIndex: 0
   levelMan: {fileID: 1693233874}
 --- !u!4 &609733278
 Transform:

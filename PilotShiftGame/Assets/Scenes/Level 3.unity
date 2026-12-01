@@ -1018,6 +1018,8 @@ MonoBehaviour:
   checkpointGenerator: {fileID: 1501413589}
   RaceUI: {fileID: 1409590736}
   PauseUI: {fileID: 146258414}
+  LevelIndex: 2
+  levelMan: {fileID: 2124435611}
 --- !u!4 &609733278
 Transform:
   m_ObjectHideFlags: 0
@@ -3656,6 +3658,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2040126830}
   m_CullTransparentMesh: 1
+--- !u!1 &2124435610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2124435612}
+  - component: {fileID: 2124435611}
+  m_Layer: 0
+  m_Name: LevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2124435611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124435610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb543e9dbecf5f8409ca356710449870, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+--- !u!4 &2124435612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124435610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1017.9857, y: 572.07935, z: 2116.5596}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5622863323100437354 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6272166346800777067, guid: 8445a9703b8990c46bc100f51eb6568f, type: 3}
@@ -3735,3 +3781,4 @@ SceneRoots:
   - {fileID: 1685771754}
   - {fileID: 146258413}
   - {fileID: 844051298}
+  - {fileID: 2124435612}

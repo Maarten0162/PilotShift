@@ -11,6 +11,7 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GameObject popup;
     [SerializeField] private LevelManager levelMan;
     [SerializeField] private GameObject YokePopup;
+    [SerializeField] private GameObject levelSelectPopup;
     private bool isConnected = false;
 
 
@@ -19,8 +20,7 @@ public class MainMenuUI : MonoBehaviour
         receiver = YokeReceiver.Instance;
         popup.SetActive(false);
         YokePopup.SetActive(false);
-
-
+        levelSelectPopup.SetActive(false);
     }
 
     void Update()
@@ -35,21 +35,22 @@ public class MainMenuUI : MonoBehaviour
     public void SetConnected()
     {
         ConnectionText.text = "Yoke Status: Connected";
-        TestYokeButton.enabled = true;
         isConnected = true;
     }
 
     public void SetDisconnected()
     {
         ConnectionText.text = "Yoke Status: Disconnected";
-        TestYokeButton.enabled = false;
         isConnected = false;
     }
 
 
     public void showYokeValues()
     {
-        popup.SetActive(true);
+        if (isConnected)
+        {
+            popup.SetActive(true);
+        }else YokePopup.SetActive(true);
     }
 
     public void HideYokeValues()
@@ -71,8 +72,27 @@ public class MainMenuUI : MonoBehaviour
         }
     }
 
-    public void onClosePopup()
+    public void onSelectLevel()
+    {
+        if (isConnected) levelSelectPopup.SetActive(true);
+        else
+        {
+            YokePopup.gameObject.SetActive(true);
+        }
+    }
+
+    public void onCloseWarningPopup()
     {
         YokePopup.gameObject.SetActive(false);
+    }
+
+    public void onCloseLevelPopup()
+    {
+        levelSelectPopup.gameObject.SetActive(false);
+    }
+
+    public void onSelectLevel(int index)
+    {
+        levelMan.LoadLevel("Level " + index);
     }
 }
