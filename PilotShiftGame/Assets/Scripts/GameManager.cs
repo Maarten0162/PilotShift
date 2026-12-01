@@ -12,7 +12,8 @@ public class GameManager : MonoBehaviour
         Waiting,
         Active,
         Paused,
-        Finished
+        Finished,
+        Countingdown
     }
     public double raceStartTime {get; private set;}
     private double raceFinishTime;
@@ -31,12 +32,12 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
-
+        StartCoroutine(StartRace());
     }
 
     void Update()
     {
-        if(Keyboard.current.spaceKey.wasPressedThisFrame)
+        if(Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             switch (CurrentState)
             {
@@ -59,6 +60,7 @@ public class GameManager : MonoBehaviour
     
     private IEnumerator StartRace()
     {
+        CurrentState = GameState.Countingdown;
         yield return StartCoroutine(RaceUI.StartCountdown());
         CurrentState = GameState.Active;
         raceStartTime = Time.timeAsDouble;
