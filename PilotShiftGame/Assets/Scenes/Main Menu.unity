@@ -1328,7 +1328,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 941652030}
         m_TargetAssemblyTypeName: MainMenuUI, Assembly-CSharp
-        m_MethodName: CloseGame
+        m_MethodName: onSelectLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

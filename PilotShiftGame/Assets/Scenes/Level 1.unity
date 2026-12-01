@@ -2509,7 +2509,7 @@ PrefabInstance:
       objectReference: {fileID: 5622863323100437354}
     - target: {fileID: 3488321164262348029, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: maxSpeed
-      value: 8
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3488321164262348029, guid: 8403e0c8c9512e040a17d2b8973aef67, type: 3}
       propertyPath: receiver
