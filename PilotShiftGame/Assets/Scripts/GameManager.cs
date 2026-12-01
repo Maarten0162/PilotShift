@@ -26,6 +26,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int LevelIndex = -1;
     [SerializeField] private LevelManager levelMan;
 
+    public static bool easyMode = false;
+
 
     void Awake()
     {

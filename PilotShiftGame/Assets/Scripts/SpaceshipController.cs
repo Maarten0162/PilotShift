@@ -70,6 +70,7 @@ public class SpaceshipController : MonoBehaviour
 
     void Start()
     {
+        maxSpeed = GameManager.easyMode ? 8 : 10;
         Transform firstCheckpoint = gameManager.checkpointGenerator.Checkpoints[0].transform.root;
         Quaternion startRot = firstCheckpoint.rotation;
         Vector3 startPos = firstCheckpoint.position - firstCheckpoint.forward * startDistance;

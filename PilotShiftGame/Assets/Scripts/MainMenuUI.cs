@@ -12,6 +12,8 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private LevelManager levelMan;
     [SerializeField] private GameObject YokePopup;
     [SerializeField] private GameObject levelSelectPopup;
+    [SerializeField] private UnityEngine.UI.Toggle EasyModeToggle;
+
     private bool isConnected = false;
 
 
@@ -21,6 +23,7 @@ public class MainMenuUI : MonoBehaviour
         popup.SetActive(false);
         YokePopup.SetActive(false);
         levelSelectPopup.SetActive(false);
+        EasyModeToggle.isOn = GameManager.easyMode;
     }
 
     void Update()
@@ -94,5 +97,13 @@ public class MainMenuUI : MonoBehaviour
     public void onSelectLevel(int index)
     {
         levelMan.LoadLevel("Level " + index);
+    }
+
+    public void toggleEasyMode()
+    {
+        if (EasyModeToggle.isOn)
+        {
+            GameManager.easyMode = true;
+        } else GameManager.easyMode = false;
     }
 }
