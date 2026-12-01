@@ -10,7 +10,6 @@ public class YokeSocket : WebSocketBehavior
     public YokeReceiver receiver;
 
 
-
     protected override void OnOpen()
     {
         base.OnOpen();
@@ -25,10 +24,17 @@ public class YokeSocket : WebSocketBehavior
     }
     protected override void OnMessage(MessageEventArgs e)
     {
-        websocketClass data = JsonUtility.FromJson<websocketClass>(e.Data);
-        // double delay = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - data.time;
-        // Debug.Log("delay: " + delay + " Rollvalue: " + data.roll + " PitchValue: " + data.pitch + "YawValue:" + "NaN");
-        receiver.RollValue = data.roll;
-        receiver.PitchValue = data.pitch;
+
+            websocketClass data = JsonUtility.FromJson<websocketClass>(e.Data);
+            // double delay = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - data.time;
+            // Debug.Log("delay: " + delay + " Rollvalue: " + data.roll + " PitchValue: " + data.pitch + "YawValue:" + "NaN");
+            receiver.RollValue = data.roll;
+            receiver.PitchValue = data.pitch;
+
+    }
+
+    public void RecalibrateYoke()
+    {
+        Send("Recalibrate");
     }
 }

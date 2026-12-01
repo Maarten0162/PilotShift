@@ -127,6 +127,7 @@ function App() {
   const [connectionStatus, setConnectionStatus] =
     useState<ConnectionStatus>('disconnected')
   const [videoAspect, setVideoAspect] = useState(4 / 3)
+  const calibrationDoneRef = useRef<(() => void) | null>(null)
 
   const [cameras, setCameras] = useState<MediaDeviceInfo[]>([])
   const [activeCameraId, setActiveCameraId] = useState('')
@@ -157,7 +158,11 @@ function App() {
     console.log('Yoke calibrated!')
   }
 
-  function startCalibration() {
+  function startCalibration(onComplete?: () => void) {
+    if (onComplete) {
+        calibrationDoneRef.current = onComplete
+    }
+
     if (countdownIntervalRef.current !== null) return
 
     let remaining = 3
@@ -174,6 +179,9 @@ function App() {
 
         calibrateYoke()
         setCountdown(null)
+
+        calibrationDoneRef.current?.()
+        calibrationDoneRef.current = null
       }
     }, 1000)
   }
@@ -183,6 +191,7 @@ function App() {
       socketRef.current.close()
       return
     }
+    
 
     setConnectionStatus('connecting')
 
@@ -201,6 +210,16 @@ function App() {
         socketRef.current = null
       }
       setConnectionStatus('disconnected')
+    }
+
+    socket.onmessage = (event) => {
+      if (event.data === "Recalibrate") {
+          startCalibration(() => {
+              if (socket.readyState === WebSocket.OPEN) {
+                  socket.send("Done")
+              }
+          })
+      }
     }
 
     socket.onerror = (error) => {
@@ -642,7 +661,7 @@ function App() {
 
             <button
               className="btn btn-primary"
-              onClick={startCalibration}
+              onClick={() => startCalibration()}
               disabled={countdown !== null}
             >
               {countdown !== null ? `Calibrating in ${countdown}...` : 'Calibrate'}

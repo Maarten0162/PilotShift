@@ -48,4 +48,9 @@ public class MainMenuUI : MonoBehaviour
     {
         popup.SetActive(false);
     }
+
+    public void CloseGame()
+    {
+        Application.Quit();
+    }
 }

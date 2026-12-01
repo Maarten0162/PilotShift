@@ -3,6 +3,7 @@ using WebSocketSharp;
 using WebSocketSharp.Server;
 using System;
 using System.Data;
+using System.Net.Sockets;
 
 public class YokeReceiver : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class YokeReceiver : MonoBehaviour
     private WebSocketServer server;
     public float RollValue = 0f;
     public float PitchValue = 0f;
+    private YokeSocket yokeSocket;
 
     public enum ConnectionStatus
     {
@@ -35,7 +37,11 @@ public class YokeReceiver : MonoBehaviour
         server = new WebSocketServer(8080);
         server.AddWebSocketService<YokeSocket>(
             "/yoke",
-            (socket) => { socket.receiver = this;}
+            (socket) =>
+            {
+                socket.receiver = this;
+                yokeSocket = socket;
+            }
         );
         server.Start();
 
@@ -46,4 +52,5 @@ public class YokeReceiver : MonoBehaviour
     {
         server?.Stop();
     }
+
 }
