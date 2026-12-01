@@ -34,7 +34,7 @@ public class MainMenuUI : MonoBehaviour
 
     public void SetDisconnected()
     {
-        ConnectionText.text = "Yoke Status: No Connection";
+        ConnectionText.text = "Yoke Status: Disconnected";
         TestYokeButton.enabled = false;
     }
 
