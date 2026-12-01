@@ -91,6 +91,10 @@ public class GameManager : MonoBehaviour
             PauseUI.gameObject.SetActive(true);
         }
     }
+    public void ExitRace()
+    {
+        levelMan.LoadMainMenu();
+    }
 
     public void ResumeRace()
     {
@@ -112,6 +116,7 @@ public class GameManager : MonoBehaviour
         
             TotalTime = TimeSpan.FromSeconds(raceFinishTime - raceStartTime);
             Debug.Log("Finished race in: " + TotalTime);
+            levelMan.LoadLevel("Level " + (LevelIndex+1));
         } else Debug.LogError("Cannot finish while no race is started");
 
 
