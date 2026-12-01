@@ -23,6 +23,9 @@ public class GameManager : MonoBehaviour
     public GameState CurrentState {get; private set;} = GameState.Waiting;
     [SerializeField] private RaceUI RaceUI;
     [SerializeField] private PauseUI PauseUI;
+    [SerializeField] private int LevelIndex = -1;
+    [SerializeField] private LevelManager levelMan;
+
 
     void Awake()
     {
@@ -108,5 +111,21 @@ public class GameManager : MonoBehaviour
             TotalTime = TimeSpan.FromSeconds(raceFinishTime - raceStartTime);
             Debug.Log("Finished race in: " + TotalTime);
         } else Debug.LogError("Cannot finish while no race is started");
+
+
+    }
+
+    public void StartNextRace()
+    {
+        if(LevelIndex > -1)
+        {
+            if(LevelIndex == 4) ;//temp
+            else
+            {
+                levelMan.LoadLevel("Level " + LevelIndex+1);
+            }
+        }
+
+        
     }
 }

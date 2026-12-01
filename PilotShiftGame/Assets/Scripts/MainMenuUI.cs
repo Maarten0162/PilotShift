@@ -9,11 +9,17 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private TMP_Text ConnectionText;
     [SerializeField] private UnityEngine.UI.Button TestYokeButton;
     [SerializeField] private GameObject popup;
+    [SerializeField] private LevelManager levelMan;
+    [SerializeField] private GameObject YokePopup;
+    private bool isConnected = false;
+
 
     void Start()
     {
         receiver = YokeReceiver.Instance;
         popup.SetActive(false);
+        YokePopup.SetActive(false);
+
 
     }
 
@@ -30,12 +36,14 @@ public class MainMenuUI : MonoBehaviour
     {
         ConnectionText.text = "Yoke Status: Connected";
         TestYokeButton.enabled = true;
+        isConnected = true;
     }
 
     public void SetDisconnected()
     {
         ConnectionText.text = "Yoke Status: Disconnected";
         TestYokeButton.enabled = false;
+        isConnected = false;
     }
 
 
@@ -52,5 +60,19 @@ public class MainMenuUI : MonoBehaviour
     public void CloseGame()
     {
         Application.Quit();
+    }
+
+    public void onPressStart()
+    {
+        if (isConnected) levelMan.LoadLevel1();
+        else
+        {
+            YokePopup.gameObject.SetActive(true);
+        }
+    }
+
+    public void onClosePopup()
+    {
+        YokePopup.gameObject.SetActive(false);
     }
 }
